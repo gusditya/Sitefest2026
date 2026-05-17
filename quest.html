@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Kuis Literasi Digital — Uji pengetahuan dan kumpulkan XP."/>
+  <title>Kuis | Generasi Pintar</title>
+  <link rel="stylesheet" href="assets/css/site.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.2/dist/aos.css"/>
+  <style>
+    .quest-header { padding: 9rem 0 3rem; position:relative; z-index:1; }
+
+    /* Mission canvas */
+    .mission-canvas {
+      background: var(--ink-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .mission-canvas::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(13,148,136,0.18), transparent);
+    }
+
+    /* Quest feedback */
+    #questFeedback {
+      border-radius: var(--r-lg);
+      padding: 1.5rem;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      border: 1px solid transparent;
+    }
+    #questFeedback.border-green-200 {
+      background: var(--teal-dim);
+      border-color: rgba(13,148,136,0.22);
+      color: var(--teal);
+    }
+    #questFeedback.border-red-200 {
+      background: var(--coral-dim);
+      border-color: rgba(225,29,72,0.22);
+      color: var(--coral);
+    }
+
+    /* Category tabs container */
+    #categoryTabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    /* Agent card sidebar */
+    .agent-card {
+      background: var(--ink-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+    }
+    .agent-card::after {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, var(--teal-glow), transparent 70%);
+      pointer-events: none;
+    }
+
+    .agent-avatar {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--teal), #0d9488);
+      border-radius: var(--r-lg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+      color: #ffffff;
+    }
+
+    /* Live terminal — Sleek Premium dark console block */
+    .terminal {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--r-lg);
+      padding: 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .terminal__line { display: flex; gap: 0.75rem; color: #94a3b8; margin-bottom: 0.35rem; }
+    .terminal__line .ok    { color: #2dd4bf; }
+    .terminal__line .info  { color: #818cf8; }
+    .terminal__line .warn  { color: #fb7185; }
+
+    /* Analysis card */
+    .analysis-card {
+      background: var(--ink-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+    }
+    .analysis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+    /* Badge list */
+    #gameBadgeList {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    @media (max-width: 900px) {
+      .analysis-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav injected by nav-shared.js -->
+  <div id="toast"></div>
+
+  <main id="gamification">
+    <section class="quest-header">
+      <div class="container">
+        <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:2rem; margin-bottom:3rem">
+          <div>
+            <div class="chip chip-teal" style="margin-bottom:1.25rem">
+              <span class="animate-pulse-dot" style="width:6px;height:6px;background:var(--teal);border-radius:50%;display:inline-block;margin-right:4px"></span>
+              Mission Control Active
+            </div>
+            <h1 style="margin-bottom:1rem">Kuis <em class="font-serif grad-teal" style="font-style:italic">Literasi</em><br>Digital</h1>
+            <p class="lede">Analisis tantangan siber, kumpulkan XP, dan tingkatkan peringkat kedaulatan digitalmu.</p>
+          </div>
+          <div id="categoryTabs" style="align-self:flex-end"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0; padding-bottom:6rem;">
+      <div class="container">
+        <div style="display:grid; grid-template-columns:1fr 340px; gap:2rem; align-items:start">
+
+          <!-- ── MAIN QUIZ PANEL ── -->
+          <div>
+            <div class="mission-canvas" data-aos="fade-right">
+              <!-- Top meta -->
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem; margin-bottom:2rem">
+                <span id="questCategoryLabel" class="chip chip-muted">Initializing…</span>
+                <span id="questCounter"       class="chip chip-teal">Quest 1/10</span>
+              </div>
+
+              <!-- Question -->
+              <h3 id="questQuestion" style="font-size:1.4rem; margin-bottom:0.75rem; line-height:1.3">
+                Menghubungkan ke frekuensi misi…
+              </h3>
+              <p id="questHint" style="font-size:0.85rem; color:var(--t3); margin-bottom:2rem; font-style:italic">
+                Gunakan insting analitis Anda untuk memproses data ini.
+              </p>
+
+              <!-- Answers -->
+              <div id="questAnswerArea" style="display:flex; flex-direction:column; gap:0.6rem; margin-bottom:2rem"></div>
+
+              <!-- Feedback -->
+              <div id="questFeedback" class="hidden" style="margin-bottom:1.5rem"></div>
+
+              <!-- Footer controls -->
+              <div style="border-top:1px solid var(--line); padding-top:1.5rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem">
+                <button id="questShuffle" style="background:none;border:none;color:var(--t3);cursor:pointer;font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:600;display:flex;align-items:center;gap:0.4rem;letter-spacing:0.05em;text-transform:uppercase;transition:color 0.2s" onmouseover="this.style.color='var(--t1)'" onmouseout="this.style.color='var(--t3)'">
+                  <i class='bx bx-shuffle'></i> Acak Soal
+                </button>
+                <div style="display:flex; gap:0.75rem; align-items:center">
+                  <button id="questSubmit" class="btn btn-primary">Kirim Jawaban</button>
+                  <button id="questNext"   class="btn btn-outline hidden">Soal Berikutnya →</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Intelligence report -->
+            <div class="analysis-card" style="margin-top:1.5rem" data-aos="fade-up">
+              <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:1.5rem">
+                <span class="animate-pulse-dot" style="width:6px;height:6px;background:var(--teal);border-radius:50%;display:inline-block"></span>
+                <span class="overline" style="color:var(--teal)">Intelligence Report — Bio-Rhythm</span>
+              </div>
+              <div class="analysis-grid">
+                <div>
+                  <h4 style="margin-bottom:0.75rem">Digital Fasting</h4>
+                  <p style="font-size:0.88rem; color:var(--t3); line-height:1.7; margin-bottom:1rem">
+                    Praktik membatasi penggunaan gawai secara periodik untuk memulihkan ritme sirkadian
+                    dan fokus kognitif yang terfragmentasi.
+                  </p>
+                  <div class="chip chip-teal">+24% Produktivitas</div>
+                </div>
+                <div class="card" style="background:var(--ink-3); padding:1.5rem; border-color:var(--line)">
+                  <p style="font-family:'Lora',serif; font-style:italic; font-size:0.9rem; color:var(--t2); line-height:1.7; margin:0">
+                    "Ketajaman pikiran bukan diukur dari berapa banyak tab yang terbuka,
+                    tapi dari seberapa fokus kita pada satu tujuan."
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── SIDEBAR ── -->
+          <aside class="sidebar-sticky" data-aos="fade-left">
+
+            <!-- Agent card -->
+            <div class="agent-card" style="margin-bottom:1rem; position:relative; z-index:1">
+              <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1.75rem">
+                <div class="agent-avatar">🕵️</div>
+                <div>
+                  <div id="gameLevel" style="font-weight:800; font-size:1rem; color:var(--t1)">Digital Guardian</div>
+                  <div class="overline" style="color:var(--teal); margin-top:3px">Agent Verified</div>
+                </div>
+              </div>
+
+              <!-- XP bar -->
+              <div style="margin-bottom:1.25rem">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem">
+                  <span class="overline">Intelligence XP</span>
+                  <span id="gameXP" style="font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:var(--teal); font-weight:600">0</span>
+                </div>
+                <div class="progress">
+                  <div id="gameProgressBar" class="progress__fill progress__fill--teal" style="width:0%"></div>
+                </div>
+                <div style="text-align:right; margin-top:0.35rem">
+                  <span id="gameProgressText" class="overline" style="color:var(--t4)">0%</span>
+                </div>
+              </div>
+
+              <!-- Streak -->
+              <div style="display:flex; align-items:center; justify-content:space-between; padding:1rem 1.25rem; background:var(--ink-3); border:1px solid var(--line); border-radius:var(--r-lg); margin-bottom:1.25rem">
+                <span class="overline">Streak Benar</span>
+                <span id="gameStreak" style="font-family:'Outfit',sans-serif; font-weight:900; font-size:1.75rem; color:var(--teal)">0</span>
+              </div>
+
+              <!-- Badges -->
+              <div class="overline" style="margin-bottom:0.75rem">Lencana Diraih</div>
+              <div id="gameBadgeList"></div>
+            </div>
+
+            <!-- Live terminal -->
+            <div class="terminal">
+              <div class="overline" style="margin-bottom:0.75rem; color:var(--t4)">Live Intel Stream</div>
+              <div id="live-feed">
+                <div class="terminal__line"><span class="ok">[OK]</span><span>Question Bank Synced.</span></div>
+                <div class="terminal__line"><span class="info">[ONLINE]</span><span>Ralf Mentor v2.8 Active.</span></div>
+              </div>
+            </div>
+
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="border-top:1px solid var(--line); padding:3rem 0; position:relative; z-index:1;">
+    <div class="container" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem;">
+      <div class="nav-logo">
+        <div class="nav-logo__mark">GP</div>
+        <span class="nav-logo__name">Generasi Pintar</span>
+      </div>
+      <p class="overline" style="color:var(--t4)">&copy; 2026 Generasi Pintar. Your Action, Your Ranking.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.2/dist/aos.js"></script>
+  <script src="assets/js/nav-shared.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true, offset: 60 });
+
+    // Override old answer-organic class to new answer-btn
+    // main.js injects .answer-organic; we keep that class and alias styles
+    document.head.insertAdjacentHTML('beforeend', `<style>
+      .answer-organic {
+        display: block; width: 100%; text-align: left;
+        padding: 1rem 1.5rem;
+        background: var(--ink-2);
+        border: 1px solid var(--line);
+        border-radius: var(--r-lg);
+        color: var(--t2);
+        font-family: 'Outfit', sans-serif;
+        font-weight: 500; font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+        margin-bottom: 0;
+        position: relative; overflow: hidden;
+      }
+      .answer-organic:hover { border-color: var(--line-2); color: var(--t1); background: var(--ink-1); transform: translateX(6px); }
+      .answer-organic.is-selected { background: var(--teal-dim); border-color: var(--teal); color: var(--teal); }
+      .answer-organic.is-correct  { background: var(--teal-dim); border-color: var(--teal); color: var(--teal); }
+      .answer-organic.is-wrong    { background: var(--coral-dim); border-color: var(--coral); color: var(--coral); }
+      .category-organic {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        padding: 0.55rem 1.1rem;
+        border-radius: var(--r-pill);
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--t3);
+        font-family: 'Outfit', sans-serif;
+        font-weight: 600; font-size: 0.7rem; letter-spacing: 0.06em;
+        text-transform: uppercase; cursor: pointer;
+        transition: all 0.25s ease;
+      }
+      .category-organic:hover { border-color: var(--line-2); color: var(--t1); background: var(--ink-3); }
+      .category-organic.is-active { background: var(--teal); border-color: var(--teal); color: #ffffff; font-weight: 800; }
+      #questAnswerArea { display: flex; flex-direction: column; gap: 0.6rem; }
+      .reflection-area { min-height:110px; }
+      #toast.is-visible { opacity:1; transform:translateY(0); pointer-events:auto; }
+    </style>`);
+  </script>
+</body>
+</html>

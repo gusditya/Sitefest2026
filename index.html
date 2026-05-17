@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Generasi Pintar — Platform literasi digital untuk melindungi anak dan remaja dari dampak buruk media sosial."/>
+  <title>Dashboard | Generasi Pintar</title>
+  <link rel="stylesheet" href="assets/css/site.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.2/dist/aos.css"/>
+  <style>
+    /* Page-specific styles */
+    .hero {
+      padding: 9rem 0 5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+    .hero__eyebrow .dot {
+      width: 7px; height: 7px;
+      background: var(--coral);
+      border-radius: 50%;
+      animation: pulse-dot 2s ease infinite;
+    }
+    .hero__title {
+      font-size: clamp(3rem, 7vw, 5.75rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      color: var(--t1);
+      margin-bottom: 1.75rem;
+      max-width: 820px;
+    }
+    .hero__title em {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+    .hero__sub {
+      font-family: 'Lora', serif;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: var(--t2);
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+    }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 4rem; }
+
+    /* Stat bar */
+    .stat-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.03);
+    }
+    .stat-bar__item {
+      background: var(--ink-1);
+      padding: 1.75rem 2rem;
+      transition: background var(--dur-med) ease;
+    }
+    .stat-bar__item:hover { background: var(--ink-2); }
+
+    /* Feature grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .feature-grid .card--span2 { grid-column: span 2; }
+
+    /* Impact section */
+    .impact-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    /* Domain cards */
+    .domain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .domain-card {
+      background: var(--ink-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 1.5rem;
+      transition: border-color var(--dur-med), transform var(--dur-slow) var(--ease-smooth), box-shadow var(--dur-slow) ease;
+    }
+    .domain-card:hover {
+      border-color: var(--line-2);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.04);
+    }
+    .domain-card__icon {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .domain-card__title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--t1);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .domain-card__body {
+      font-size: 0.82rem;
+      color: var(--t3);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .domain-card__stat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* WHO guidelines */
+    .guidelines-table { width: 100%; border-collapse: collapse; }
+    .guidelines-table tr + tr td { border-top: 1px solid var(--line); }
+    .guidelines-table td { padding: 1.25rem 0; vertical-align: middle; }
+    .guidelines-table .age-badge {
+      display: inline-flex;
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--r-pill);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .guidelines-table .limit {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--t1);
+    }
+    .guidelines-table .note {
+      font-size: 0.8rem;
+      color: var(--t3);
+    }
+
+    /* CTA section */
+    .cta-section {
+      background: var(--ink-1);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 5rem 0;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 900px) {
+      .stat-bar { grid-template-columns: repeat(2, 1fr); }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-grid .card--span2 { grid-column: span 1; }
+      .impact-row { grid-template-columns: 1fr; }
+      .domain-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .stat-bar { grid-template-columns: 1fr 1fr; }
+      .domain-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav injected by nav-shared.js -->
+
+  <main>
+
+    <!-- ════════════════ HERO ════════════════ -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__eyebrow">
+          <span class="dot"></span>
+          <span class="overline" style="color:var(--coral)">Krisis Digital · Indonesia 2026</span>
+        </div>
+
+        <h1 class="hero__title">
+          Layar yang <em class="grad-coral">Mencuri</em><br>
+          Masa Depan Anak
+        </h1>
+
+        <p class="hero__sub">
+          Anak-anak Indonesia menghabiskan rata-rata <strong style="color:var(--t1)">7,5 jam per hari</strong> di depan layar —
+          tiga kali lipat rekomendasi WHO. Dampaknya mengubah otak yang sedang berkembang secara fundamental dan permanen.
+        </p>
+
+        <div class="hero__actions">
+          <a href="library.html" class="btn btn-primary btn-lg">
+            <i class='bx bx-book-reader'></i> Pelajari Dampaknya
+          </a>
+          <a href="quest.html" class="btn btn-outline btn-lg">
+            Uji Pengetahuan Anda →
+          </a>
+        </div>
+
+        <!-- Stat bar -->
+        <div class="stat-bar" data-aos="fade-up" data-aos-delay="100">
+          <div class="stat-bar__item">
+            <div class="stat">
+              <div class="stat__value grad-coral">7.5<small style="font-size:1.5rem">h</small></div>
+              <div class="stat__label">Screen time harian anak ID</div>
+            </div>
+          </div>
+          <div class="stat-bar__item">
+            <div class="stat">
+              <div class="stat__value grad-amber">42%</div>
+              <div class="stat__label">Balita alami keterlambatan bicara</div>
+            </div>
+          </div>
+          <div class="stat-bar__item">
+            <div class="stat">
+              <div class="stat__value" style="color:var(--t1)">2×</div>
+              <div class="stat__label">Risiko depresi remaja</div>
+            </div>
+          </div>
+          <div class="stat-bar__item">
+            <div class="stat">
+              <div class="stat__value grad-teal">1/3</div>
+              <div class="stat__label">Anak kecanduan sebelum usia 12</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════ CRISIS OVERVIEW ════════════════ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="overline">Gambaran Krisis</div>
+          <h2>Indonesia: Darurat <em class="font-serif" style="font-style:italic">Layar Digital</em></h2>
+          <p class="lede">Kombinasi penetrasi internet murah, minimnya literasi digital orang tua, dan algoritma adiktif menciptakan krisis perkembangan yang belum pernah terjadi sebelumnya.</p>
+        </div>
+
+        <div class="feature-grid" data-aos="fade-up">
+
+          <!-- Big card -->
+          <div class="card card--coral card--span2" style="background: linear-gradient(135deg, rgba(251,113,133,0.05) 0%, var(--ink-2) 60%);">
+            <div class="chip chip-coral" style="margin-bottom:1.5rem">Laporan UNICEF 2024</div>
+            <h3 style="margin-bottom:1rem">Screen Time Tertinggi di Asia Tenggara</h3>
+            <p style="color:var(--t3); line-height:1.7; margin-bottom:2rem; max-width:520px">
+              Anak-anak Indonesia menghabiskan lebih banyak waktu di depan layar daripada rekan-rekan mereka
+              di seluruh ASEAN. Akses internet murah tanpa edukasi digital menciptakan celah berbahaya.
+            </p>
+            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem">
+              <div class="card" style="background:var(--ink-3); border-color:transparent; padding:1.25rem">
+                <div class="stat__value" style="font-size:1.6rem; color:var(--coral)">89%</div>
+                <div class="stat__label" style="margin-top:0.3rem">Anak 5–12 th punya smartphone</div>
+              </div>
+              <div class="card" style="background:var(--ink-3); border-color:transparent; padding:1.25rem">
+                <div class="stat__value" style="font-size:1.6rem; color:var(--amber)">4.2 th</div>
+                <div class="stat__label" style="margin-top:0.3rem">Usia pertama pegang gadget</div>
+              </div>
+              <div class="card" style="background:var(--ink-3); border-color:transparent; padding:1.25rem">
+                <div class="stat__value" style="font-size:1.6rem; color:var(--indigo)">78%</div>
+                <div class="stat__label" style="margin-top:0.3rem">Orang tua tidak monitor konten</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side cards -->
+          <div class="card card--teal" style="background: linear-gradient(135deg, rgba(45,212,191,0.05) 0%, var(--ink-2) 70%);">
+            <div class="chip chip-teal" style="margin-bottom:1.25rem">Neurologi</div>
+            <h3 style="margin-bottom:0.75rem; font-size:1.2rem">Otak Anak Sedang Direwire Ulang</h3>
+            <p style="color:var(--t3); font-size:0.88rem; line-height:1.7">
+              Dopamin dari notifikasi menciptakan jalur saraf yang menyerupai pola adiksi,
+              melemahkan prefrontal cortex — pusat pengambilan keputusan dan empati.
+            </p>
+          </div>
+
+          <div class="card card--amber" style="background: linear-gradient(135deg, rgba(251,191,36,0.05) 0%, var(--ink-2) 70%);">
+            <div class="chip chip-amber" style="margin-bottom:1.25rem">Sosial & Emosi</div>
+            <h3 style="margin-bottom:0.75rem; font-size:1.2rem">Generasi Defisit Empati</h3>
+            <p style="color:var(--t3); font-size:0.88rem; line-height:1.7">
+              Interaksi virtual yang menggantikan tatap muka menghambat perkembangan kecerdasan
+              emosional dan kemampuan membaca ekspresi wajah secara nyata.
+            </p>
+          </div>
+
+          <div class="card card--indigo" style="background: linear-gradient(135deg, rgba(129,140,248,0.05) 0%, var(--ink-2) 70%);">
+            <div class="chip chip-indigo" style="margin-bottom:1.25rem">Psikologi</div>
+            <h3 style="margin-bottom:0.75rem; font-size:1.2rem">Krisis Kesehatan Mental</h3>
+            <p style="color:var(--t3); font-size:0.88rem; line-height:1.7">
+              Sejak 2012, bersamaan dengan penetrasi smartphone masif, tingkat depresi dan kecemasan
+              remaja meningkat 70% secara global.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════ 6 DEVELOPMENT DOMAINS ════════════════ -->
+    <section class="section" style="background: var(--ink-1); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+      <div class="container">
+        <div class="section-head section-head--center" data-aos="fade-up">
+          <div class="overline">Area Dampak</div>
+          <h2>6 Domain Tumbuh Kembang<br>yang Terancam</h2>
+          <p class="lede">Media sosial dan screen time berlebihan mempengaruhi setiap aspek perkembangan anak secara bersamaan — dari neurokognitif hingga fisik.</p>
+        </div>
+
+        <div class="domain-grid" data-aos="fade-up" data-aos-delay="100">
+
+          <div class="domain-card" style="border-top: 3px solid var(--coral);">
+            <span class="domain-card__icon">🧠</span>
+            <div class="domain-card__title">Perkembangan Kognitif</div>
+            <div class="domain-card__body">TikTok melatih otak memproses informasi dalam 15 detik, melemahkan kemampuan berpikir mendalam dan analitis secara permanen.</div>
+            <div class="progress" style="margin-bottom:0.4rem"><div class="progress__fill progress__fill--coral" style="width:42%"></div></div>
+            <div class="domain-card__stat" style="color:var(--coral)">Kemampuan fokus turun ↓ 58%</div>
+          </div>
+
+          <div class="domain-card" style="border-top: 3px solid var(--amber);">
+            <span class="domain-card__icon">💬</span>
+            <div class="domain-card__title">Kemampuan Bahasa</div>
+            <div class="domain-card__body">Gadget sebelum usia 2 tahun menghilangkan "serve and return" — interaksi balik esensial untuk akuisisi bahasa anak.</div>
+            <div class="progress" style="margin-bottom:0.4rem"><div class="progress__fill progress__fill--amber" style="width:58%"></div></div>
+            <div class="domain-card__stat" style="color:var(--amber)">Kosakata aktif turun ↓ 42%</div>
+          </div>
+
+          <div class="domain-card" style="border-top: 3px solid var(--indigo);">
+            <span class="domain-card__icon">❤️</span>
+            <div class="domain-card__title">Kesehatan Emosional</div>
+            <div class="domain-card__body">Perbandingan sosial online dan FOMO memicu kecemasan kronis, depresi, dan rendahnya harga diri pada remaja.</div>
+            <div class="progress" style="margin-bottom:0.4rem"><div class="progress__fill" style="width:87%; background:var(--indigo);"></div></div>
+            <div class="domain-card__stat" style="color:var(--indigo)">Tingkat kecemasan naik ↑ 87%</div>
+          </div>
+
+          <div class="domain-card" style="border-top: 3px solid var(--teal);">
+            <span class="domain-card__icon">🤝</span>
+            <div class="domain-card__title">Keterampilan Sosial</div>
+            <div class="domain-card__body">Anak yang lebih banyak berinteraksi virtual kehilangan kemampuan membaca bahasa tubuh dan mengelola konflik nyata.</div>
+            <div class="progress" style="margin-bottom:0.4rem"><div class="progress__fill progress__fill--teal" style="width:53%"></div></div>
+            <div class="domain-card__stat" style="color:var(--teal)">Empati terukur turun ↓ 40%</div>
+          </div>
+
+          <div class="domain-card" style="border-top: 3px solid var(--coral);">
+            <span class="domain-card__icon">🌙</span>
+            <div class="domain-card__title">Kualitas Tidur</div>
+            <div class="domain-card__body">Cahaya biru menekan melatonin hingga 85%. Gangguan tidur berkorelasi dengan penurunan IQ dan gangguan perilaku.</div>
+            <div class="progress" style="margin-bottom:0.4rem"><div class="progress__fill progress__fill--coral" style="width:35%"></div></div>
+            <div class="domain-card__stat" style="color:var(--coral)">Durasi tidur berkurang 1.8 jam</div>
+          </div>
+
+          <div class="domain-card" style="border-top: 3px solid var(--amber);">
+            <span class="domain-card__icon">🏃</span>
+            <div class="domain-card__title">Perkembangan Fisik</div>
+            <div class="domain-card__body">Screen time menggantikan aktivitas fisik — memicu obesitas, text neck kronis, rabun jauh progresif, dan motorik lemah.</div>
+            <div class="progress" style="margin-bottom:0.4rem"><div class="progress__fill progress__fill--amber" style="width:80%"></div></div>
+            <div class="domain-card__stat" style="color:var(--amber)">Obesitas anak naik ↑ 200%</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════ WHO GUIDELINES ════════════════ -->
+    <section class="section">
+      <div class="container">
+        <div class="impact-row" data-aos="fade-up">
+
+          <div>
+            <div class="overline" style="margin-bottom:1rem">Panduan WHO & AAP</div>
+            <h2 style="margin-bottom:1.25rem">Berapa Screen Time<br>yang Aman?</h2>
+            <p class="lede" style="margin-bottom:2rem">
+              American Academy of Pediatrics (AAP) dan WHO memberikan panduan berbasis riset klinis
+              untuk melindungi perkembangan anak dari dampak negatif teknologi.
+            </p>
+            <a href="library.html" class="btn btn-primary">
+              <i class='bx bx-book-open'></i> Lihat Panduan Lengkap
+            </a>
+          </div>
+
+          <div class="card" style="padding:0; overflow:hidden">
+            <table class="guidelines-table">
+              <tr>
+                <td style="padding:1.5rem 2rem">
+                  <span class="age-badge" style="background:rgba(251,113,133,0.10); color:var(--coral)">0 – 18 Bulan</span>
+                </td>
+                <td style="padding:1.5rem 2rem">
+                  <div class="limit">Tanpa layar sama sekali</div>
+                  <div class="note">Kecuali video call keluarga</div>
+                </td>
+                <td style="padding:1.5rem 2rem; text-align:right">
+                  <span style="font-size:1.5rem">🚫</span>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:1.5rem 2rem">
+                  <span class="age-badge" style="background:rgba(251,191,36,0.10); color:var(--amber)">2 – 5 Tahun</span>
+                </td>
+                <td style="padding:1.5rem 2rem">
+                  <div class="limit">Maks. 1 jam per hari</div>
+                  <div class="note">Konten berkualitas, didampingi ortu</div>
+                </td>
+                <td style="padding:1.5rem 2rem; text-align:right">
+                  <span style="font-size:1.5rem">⏱️</span>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:1.5rem 2rem">
+                  <span class="age-badge" style="background:rgba(45,212,191,0.10); color:var(--teal)">6 – 12 Tahun</span>
+                </td>
+                <td style="padding:1.5rem 2rem">
+                  <div class="limit">Maks. 2 jam per hari</div>
+                  <div class="note">Konten edukatif & batasan platform</div>
+                </td>
+                <td style="padding:1.5rem 2rem; text-align:right">
+                  <span style="font-size:1.5rem">📱</span>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:1.5rem 2rem">
+                  <span class="age-badge" style="background:rgba(129,140,248,0.10); color:var(--indigo)">13 – 18 Tahun</span>
+                </td>
+                <td style="padding:1.5rem 2rem">
+                  <div class="limit">Maks. 3 jam, pantau konten</div>
+                  <div class="note">Perjanjian digital keluarga yang jelas</div>
+                </td>
+                <td style="padding:1.5rem 2rem; text-align:right">
+                  <span style="font-size:1.5rem">🎯</span>
+                </td>
+              </tr>
+            </table>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════ CTA ════════════════ -->
+    <div class="cta-section" data-aos="fade-up">
+      <div class="container container--content" style="text-align:center">
+        <div class="chip chip-teal" style="margin-bottom:1.5rem">Platform Belajar Interaktif</div>
+        <h2 style="margin-bottom:1rem">Jadilah Agen<br><em class="font-serif" style="font-style:italic">Perubahan</em> Digital</h2>
+        <p class="lede" style="margin:0 auto 2.5rem; max-width:480px">
+          Pelajari cara melindungi diri dan keluarga. Uji pengetahuan lewat kuis interaktif,
+          ikuti story quest, dan bangun portofolio digital Anda.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center">
+          <a href="library.html" class="btn btn-primary btn-lg"><i class='bx bx-library'></i> Jelajahi Modul</a>
+          <a href="quest.html"   class="btn btn-outline  btn-lg">Ambil Tantangan →</a>
+          <a href="story.html"   class="btn btn-outline  btn-lg">Main Story Quest →</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer style="border-top:1px solid var(--line); padding:3rem 0; position:relative; z-index:1;">
+    <div class="container" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem;">
+      <div class="nav-logo">
+        <div class="nav-logo__mark">GP</div>
+        <span class="nav-logo__name">Generasi Pintar</span>
+      </div>
+      <p class="overline" style="color:var(--t4)">&copy; 2026 Generasi Pintar — Melindungi Generasi Digital Indonesia</p>
+      <div style="display:flex; gap:1.5rem">
+        <a href="library.html"   class="overline" style="text-decoration:none; color:var(--t3); transition:color 0.2s" onmouseover="this.style.color='var(--t1)'" onmouseout="this.style.color='var(--t3)'">Modul</a>
+        <a href="quest.html"     class="overline" style="text-decoration:none; color:var(--t3); transition:color 0.2s" onmouseover="this.style.color='var(--t1)'" onmouseout="this.style.color='var(--t3)'">Kuis</a>
+        <a href="portfolio.html" class="overline" style="text-decoration:none; color:var(--t3); transition:color 0.2s" onmouseover="this.style.color='var(--t1)'" onmouseout="this.style.color='var(--t3)'">Vault</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.2/dist/aos.js"></script>
+  <script src="assets/js/nav-shared.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true, offset: 60 });
+  </script>
+</body>
+</html>

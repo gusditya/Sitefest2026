@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Modul literasi digital — 12 modul berbasis sains tentang dampak media sosial pada anak."/>
+  <title>Modul | Generasi Pintar</title>
+  <link rel="stylesheet" href="assets/css/site.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.2/dist/aos.css"/>
+  <style>
+    .library-header { padding: 9rem 0 4rem; position: relative; z-index: 1; }
+
+    /* Module list */
+    .module-entry {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 2rem;
+      align-items: start;
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .module-entry:last-child { border-bottom: 1px solid var(--line); }
+    .module-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--t4);
+      margin-top: 0.3rem;
+    }
+    .module-body h3 { font-size: 1.3rem; margin-bottom: 0.6rem; }
+    .module-body .desc {
+      font-size: 0.9rem;
+      color: var(--t3);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+    .module-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+
+    /* Callout box */
+    .callout {
+      border-left: 4px solid var(--teal);
+      background: var(--teal-dim);
+      border-radius: var(--r-md);
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .callout.callout-coral { border-color: var(--coral); background: var(--coral-dim); }
+    .callout.callout-amber { border-color: var(--amber); background: var(--amber-dim); }
+    .callout p { font-size: 0.88rem; line-height: 1.7; color: var(--t2); margin:0; }
+    .callout strong { color: var(--t1); }
+
+    /* Two-col content layout */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+
+    /* Solution list */
+    .solution-list { list-style: none; }
+    .solution-list li {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--t3);
+    }
+    .solution-list li:last-child { border-bottom: none; }
+    .solution-list .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--teal);
+      font-weight: 600;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+    .solution-list strong { color: var(--t1); }
+
+    /* Neuroscience visual */
+    .neuro-timeline { list-style: none; }
+    .neuro-timeline li {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .neuro-timeline .stage {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--ink-2);
+      border: 1px solid var(--line-2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.03);
+    }
+    .neuro-timeline h5 { font-size: 0.9rem; color: var(--t1); margin-bottom: 0.25rem; }
+    .neuro-timeline p  { font-size: 0.82rem; color: var(--t3); line-height: 1.6; margin:0; }
+
+    @media (max-width: 768px) {
+      .module-entry { grid-template-columns: 1fr; gap: 0.5rem; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav injected by nav-shared.js -->
+
+  <main>
+
+    <!-- Header -->
+    <section class="library-header">
+      <div class="container">
+        <div class="chip chip-indigo" style="margin-bottom:1.5rem">Knowledge Base</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:end">
+          <div>
+            <h1 style="margin-bottom:1rem">Modul <em class="font-serif grad-indigo" style="font-style:italic">Literasi</em><br>Digital</h1>
+            <p class="lede">12 modul komprehensif berbasis penelitian ilmiah terkini.</p>
+          </div>
+          <div style="display:flex; gap:1rem; flex-wrap:wrap; justify-content:flex-end; align-items:center">
+            <div style="text-align:center">
+              <div class="stat__value" style="font-size:2rem">12</div>
+              <div class="stat__label">Modul</div>
+            </div>
+            <div style="width:1px; height:40px; background:var(--line)"></div>
+            <div style="text-align:center">
+              <div class="stat__value" style="font-size:2rem">48</div>
+              <div class="stat__label">Topik</div>
+            </div>
+            <div style="width:1px; height:40px; background:var(--line)"></div>
+            <div style="text-align:center">
+              <div class="stat__value" style="font-size:2rem">6h</div>
+              <div class="stat__label">Konten</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════ MODULE LIST ════════════════ -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+
+        <!-- Module 01 — Featured expanded -->
+        <div data-aos="fade-up">
+          <div class="module-entry">
+            <div>
+              <div class="module-num">Modul<br>01</div>
+            </div>
+            <div class="module-body">
+              <div class="module-meta" style="margin-bottom:0.75rem">
+                <span class="chip chip-coral">Fondasi · Wajib Baca</span>
+                <span class="chip chip-muted">45 menit</span>
+              </div>
+              <h3>Bagaimana Media Sosial Merancang Otak Anak untuk Kecanduan</h3>
+              <p class="desc">
+                Platform digital dirancang oleh ratusan insinyur dan psikolog perilaku untuk
+                memaksimalkan waktu keterlibatan. <em>Variable reward schedule</em> — teknik psikologis
+                yang sama dengan mesin slot kasino — diterapkan pada setiap scroll, like, dan notifikasi
+                untuk menciptakan pola adiksi di otak yang masih berkembang.
+              </p>
+
+              <div class="callout">
+                <p><strong>📌 Konsep Kunci: Variable Reward.</strong> Peneliti B.F. Skinner menemukan bahwa tikus yang mendapat makanan secara <em>acak</em> menekan tuas jauh lebih kompulsif dari yang mendapat makanan teratur. Instagram Stories, TikTok For You Page, dan Facebook Feed menggunakan prinsip yang sama: <strong>imbalan tak terduga membuat otak terus kembali mencari.</strong> Pada anak-anak, efeknya 3× lebih kuat karena prefrontal cortex belum matang hingga usia 25 tahun.</p>
+              </div>
+
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.5rem; margin-bottom:1.5rem">
+                <div class="card" style="padding:1.25rem; text-align:center">
+                  <div class="stat__value" style="font-size:1.5rem; color:var(--coral)">2.6M</div>
+                  <div class="stat__label">Dopamin hits/hari dari notifikasi global</div>
+                </div>
+                <div class="card" style="padding:1.25rem; text-align:center">
+                  <div class="stat__value" style="font-size:1.5rem; color:var(--amber)">8 dtk</div>
+                  <div class="stat__label">Rata-rata rentang perhatian Gen Z</div>
+                </div>
+                <div class="card" style="padding:1.25rem; text-align:center">
+                  <div class="stat__value" style="font-size:1.5rem; color:var(--indigo)">1,500+</div>
+                  <div class="stat__label">Insinyur Meta khusus untuk engagement</div>
+                </div>
+              </div>
+
+              <a href="quest.html" class="btn btn-coral btn-sm"><i class='bx bx-right-arrow-alt'></i> Uji Pemahaman</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 02 -->
+        <div data-aos="fade-up">
+          <div class="module-entry">
+            <div><div class="module-num">Modul<br>02</div></div>
+            <div class="module-body">
+              <div class="module-meta" style="margin-bottom:0.75rem">
+                <span class="chip chip-amber">Mental Health</span>
+                <span class="chip chip-muted">40 menit</span>
+              </div>
+              <h3>Epidemi Kesehatan Mental Remaja: Korelasi Media Sosial</h3>
+              <p class="desc">
+                Sejak 2012, bersamaan dengan penetrasi smartphone masif, tingkat kecemasan, depresi,
+                dan self-harm remaja melonjak tajam di seluruh dunia. Psikolog Jean Twenge menyebutnya
+                <strong style="color:var(--t1)">"The Great Rewiring"</strong> — transformasi psikologis generasi yang belum pernah terjadi sebelumnya.
+              </p>
+              <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:0.75rem; margin-bottom:1rem">
+                <div class="card" style="padding:1rem; text-align:center">
+                  <div class="stat__value" style="font-size:1.4rem; color:var(--coral)">+70%</div>
+                  <div class="stat__label">Depresi remaja putri 2010–2020</div>
+                </div>
+                <div class="card" style="padding:1rem; text-align:center">
+                  <div class="stat__value" style="font-size:1.4rem; color:var(--coral)">+151%</div>
+                  <div class="stat__label">Kasus self-harm usia 10–14 tahun</div>
+                </div>
+                <div class="card" style="padding:1rem; text-align:center">
+                  <div class="stat__value" style="font-size:1.4rem; color:var(--amber)">48%</div>
+                  <div class="stat__label">Remaja merasa kesepian meski "terkoneksi"</div>
+                </div>
+                <div class="card" style="padding:1rem; text-align:center">
+                  <div class="stat__value" style="font-size:1.4rem; color:var(--teal)">2012</div>
+                  <div class="stat__label">Tahun infleksi smartphone masif</div>
+                </div>
+              </div>
+              <div class="callout callout-amber">
+                <p><strong>⚠️ Mekanisme:</strong> Social comparison — membandingkan diri dengan "highlight reel" orang lain — mengaktifkan amygdala (pusat ancaman) secara kronis, menciptakan stres kortisol berkepanjangan yang merusak hipokampus dan sistem imun anak.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 03 -->
+        <div data-aos="fade-up">
+          <div class="module-entry">
+            <div><div class="module-num">Modul<br>03</div></div>
+            <div class="module-body">
+              <div class="module-meta" style="margin-bottom:0.75rem">
+                <span class="chip chip-teal">Neurologi</span>
+                <span class="chip chip-muted">35 menit</span>
+              </div>
+              <h3>Neuroplastisitas Anak & Dampak Layar: Apa Kata Sains?</h3>
+              <p class="desc">Otak anak 0–12 tahun berada dalam periode sensitif neuroplastisitas yang paling intens dalam seumur hidup. Stimulus yang diterima selama periode ini secara harfiah membentuk arsitektur otak yang permanen.</p>
+              <ul class="neuro-timeline">
+                <li>
+                  <div class="stage">👶</div>
+                  <div><h5>0–3 Tahun: Fondasi Sinaptik</h5><p>700 koneksi saraf baru terbentuk per detik. Screen time menggantikan "serve and return" — interaksi responsif esensial untuk membangun lampiran aman dan dasar bahasa.</p></div>
+                </li>
+                <li>
+                  <div class="stage">🧒</div>
+                  <div><h5>3–7 Tahun: Pruning Sinapsis</h5><p>Otak memangkas jalur yang tidak digunakan ("use it or lose it"). Jika keterampilan sosial dan regulasi emosi tidak dilatih, koneksinya dipangkas permanen.</p></div>
+                </li>
+                <li>
+                  <div class="stage">🧑</div>
+                  <div><h5>7–12 Tahun: Mielinasi & Eksekutif</h5><p>Prefrontal cortex mulai terkoneksi. Screen time berlebih menghambat kontrol diri, perencanaan, dan kemampuan menunda kepuasan.</p></div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modules 04–09 compact -->
+        <div data-aos="fade-up">
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem; margin-top:2rem">
+
+            <div class="card">
+              <div class="chip chip-indigo" style="margin-bottom:1rem">Modul 04</div>
+              <h4 style="margin-bottom:0.5rem">Cyberbullying: Luka yang Tak Terlihat</h4>
+              <p style="font-size:0.83rem; color:var(--t3); line-height:1.6; margin-bottom:1rem">Pelecehan online mengikuti korban ke kamar tidur 24/7. Dampaknya lebih parah dari bullying fisik karena tidak ada ruang aman.</p>
+              <span class="overline">30 menit</span>
+            </div>
+
+            <div class="card">
+              <div class="chip chip-coral" style="margin-bottom:1rem">Modul 05</div>
+              <h4 style="margin-bottom:0.5rem">FOMO, Anxiety & Perbandingan Sosial</h4>
+              <p style="font-size:0.83rem; color:var(--t3); line-height:1.6; margin-bottom:1rem">Fear of Missing Out diperkuat algoritma untuk meningkatkan engagement. Akibatnya: kecemasan kronis sebagai baseline emosi remaja.</p>
+              <span class="overline">35 menit</span>
+            </div>
+
+            <div class="card">
+              <div class="chip chip-amber" style="margin-bottom:1rem">Modul 06</div>
+              <h4 style="margin-bottom:0.5rem">Disinformasi & Literasi Kritis Digital</h4>
+              <p style="font-size:0.83rem; color:var(--t3); line-height:1.6; margin-bottom:1rem">Algoritma memprioritaskan konten yang membangkitkan emosi kuat — termasuk hoaks — karena menghasilkan lebih banyak engagement.</p>
+              <span class="overline">45 menit</span>
+            </div>
+
+            <div class="card">
+              <div class="chip chip-teal" style="margin-bottom:1rem">Modul 07</div>
+              <h4 style="margin-bottom:0.5rem">Predator Online & Keamanan Anak Digital</h4>
+              <p style="font-size:0.83rem; color:var(--t3); line-height:1.6; margin-bottom:1rem">1 dari 10 anak pernah didekati orang asing secara online. Taktik grooming modern dan protokol respons efektif untuk orang tua.</p>
+              <span class="overline">40 menit</span>
+            </div>
+
+            <div class="card">
+              <div class="chip chip-indigo" style="margin-bottom:1rem">Modul 08</div>
+              <h4 style="margin-bottom:0.5rem">Digital Detox: Protokol Pemulihan Keluarga</h4>
+              <p style="font-size:0.83rem; color:var(--t3); line-height:1.6; margin-bottom:1rem">Panduan saintifik berbasis riset untuk mengurangi screen time secara gradual tanpa konflik. Termasuk Family Media Agreement template.</p>
+              <span class="overline">50 menit</span>
+            </div>
+
+            <div class="card">
+              <div class="chip chip-coral" style="margin-bottom:1rem">Modul 09–12</div>
+              <h4 style="margin-bottom:0.5rem">Advanced: AI, Deepfake & Masa Depan Digital</h4>
+              <p style="font-size:0.83rem; color:var(--t3); line-height:1.6; margin-bottom:1rem">AI generatif, metaverse, deepfake, dan tantangan digital yang akan dihadapi anak-anak dalam 10 tahun ke depan.</p>
+              <span class="overline">4 × 40 menit</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════════════════ SOLUTIONS ════════════════ -->
+    <section class="section" style="background:var(--ink-1); border-top:1px solid var(--line);">
+      <div class="container">
+        <div class="section-head section-head--center" data-aos="fade-up">
+          <div class="overline">Solusi Berbasis Bukti</div>
+          <h2>Apa yang Benar-benar <em class="font-serif" style="font-style:italic">Berhasil</em></h2>
+        </div>
+
+        <div class="two-col" data-aos="fade-up">
+
+          <div class="card">
+            <h4 style="margin-bottom:1.5rem; color:var(--teal)">🏡 Untuk Orang Tua</h4>
+            <ul class="solution-list">
+              <li><span class="num">01</span><div><strong>Tech-Free Zones:</strong> Kamar tidur dan meja makan tanpa gadget meningkatkan kualitas tidur 40% dan interaksi keluarga 60% berdasarkan studi.</div></li>
+              <li><span class="num">02</span><div><strong>Co-viewing & Co-playing:</strong> Temani anak menggunakan teknologi. Diskusikan konten bersama untuk membangun literasi kritis.</div></li>
+              <li><span class="num">03</span><div><strong>Family Media Agreement:</strong> Buat aturan bersama — bukan sepihak — tentang kapan, di mana, dan berapa lama menggunakan gadget.</div></li>
+              <li><span class="num">04</span><div><strong>Model Perilaku:</strong> Anak meniru orang tua. Kesepakatan berlaku untuk seluruh keluarga, termasuk ayah dan ibu.</div></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h4 style="margin-bottom:1.5rem; color:var(--indigo)">🎓 Untuk Pendidik</h4>
+            <ul class="solution-list">
+              <li><span class="num">01</span><div><strong>Kurikulum Literasi Digital:</strong> Integrasikan berpikir kritis terhadap media sejak SD, bukan hanya mengajarkan cara menggunakan teknologi.</div></li>
+              <li><span class="num">02</span><div><strong>Phone-Free School Policies:</strong> Kebijakan tanpa HP selama jam sekolah meningkatkan fokus dan mengurangi bullying secara signifikan.</div></li>
+              <li><span class="num">03</span><div><strong>SEL (Social-Emotional Learning):</strong> Program regulasi emosi, empati, dan keterampilan sosial sebagai antidot era digital.</div></li>
+              <li><span class="num">04</span><div><strong>Outdoor & Physical Activity:</strong> Minimal 60 menit aktivitas fisik sehari terbukti meningkatkan fungsi eksekutif dan regulasi emosi.</div></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="border-top:1px solid var(--line); padding:3rem 0; position:relative; z-index:1;">
+    <div class="container" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem;">
+      <div class="nav-logo">
+        <div class="nav-logo__mark">GP</div>
+        <span class="nav-logo__name">Generasi Pintar</span>
+      </div>
+      <p class="overline" style="color:var(--t4)">&copy; 2026 Generasi Pintar</p>
+      <a href="quest.html" class="btn btn-primary btn-sm">Mulai Kuis →</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.2/dist/aos.js"></script>
+  <script src="assets/js/nav-shared.js"></script>
+  <script>AOS.init({ duration: 800, once: true, offset: 60 });</script>
+</body>
+</html>
